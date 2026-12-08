@@ -2,6 +2,8 @@
 
 import sys
 
+from .commands import COMMANDS
+
 
 class Shell:
     """Состояние одного сеанса эмулятора."""
@@ -11,6 +13,9 @@ class Shell:
         self.prompt = prompt
         self.cwd = "/"
         self.running = True
+
+    def path(self, value):
+        return self.fs.resolve(self.cwd, value)
 
     def invitation(self):
         return f"{self.name}:{self.cwd} {self.prompt} "
@@ -24,8 +29,8 @@ class Shell:
             if args:
                 raise ValueError("exit: лишние аргументы")
             self.running = False
-        elif command in {"ls", "cd"}:
-            print(" ".join(words))
+        elif command in COMMANDS:
+            COMMANDS[command](self, args)
         else:
             raise ValueError(f"{command}: неизвестная команда")
 
