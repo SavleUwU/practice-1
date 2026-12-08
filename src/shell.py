@@ -3,6 +3,10 @@
 import sys
 
 from .commands import COMMANDS
+from .write import cp, touch
+
+
+COMMANDS = {**COMMANDS, "cp": cp, "touch": touch}
 
 
 class Shell:
