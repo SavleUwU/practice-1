@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from .shell import Shell
+from .vfs import Vfs
 
 
 def options():
@@ -33,6 +34,7 @@ def main():
           flush=True)
     try:
         shell = Shell(args.vfs.name, args.prompt)
+        shell.fs = Vfs.load(args.vfs)
         if args.script:
             script(shell, args.script)
         if shell.running:

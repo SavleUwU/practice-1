@@ -1,0 +1,6 @@
+path,type,data
+/docs,dir,
+/docs/course,dir,
+/docs/course/lab,dir,
+/docs/course/lab/notes.txt,file,SGVsbG8K
+/photo.bin,file,AP8=
